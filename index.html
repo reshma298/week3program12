@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <script>
+        function showDetails() {
+
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+            var phone = document.getElementById("phone").value;
+            var address = document.getElementById("address").value;
+            var course = document.getElementById("course").value;
+
+            var gender = "";
+            var g = document.getElementsByName("gender");
+            for (var i = 0; i < g.length; i++) {
+                if (g[i].checked) {
+                    gender = g[i].value;
+                }
+            }
+
+            var popup = window.open("", "Output", "width=400,height=450");
+
+            popup.document.write("<html><head><title>Registration Details</title></head><body>");
+            popup.document.write("<h2>Submitted Details</h2>");
+            popup.document.write("<table border='1' cellpadding='8'>");
+            popup.document.write("<tr><th>Field</th><th>Value</th></tr>");
+            popup.document.write("<tr><td>Name</td><td>" + name + "</td></tr>");
+            popup.document.write("<tr><td>Email</td><td>" + email + "</td></tr>");
+            popup.document.write("<tr><td>Phone</td><td>" + phone + "</td></tr>");
+            popup.document.write("<tr><td>Gender</td><td>" + gender + "</td></tr>");
+            popup.document.write("<tr><td>Course</td><td>" + course + "</td></tr>");
+            popup.document.write("<tr><td>Address</td><td>" + address + "</td></tr>");
+            popup.document.write("</table>");
+            popup.document.write("</body></html>");
+
+            popup.document.close();
+
+            return false;
+        }
+    </script>
+</head>
+
+<body>
+
+<h2 align="center">Student Registration Form</h2>
+
+<form onsubmit="return showDetails();">
+
+<fieldset>
+<legend>Personal Information</legend>
+
+<table border="1" cellpadding="8">
+
+<tr>
+<td>Name</td>
+<td><input type="text" id="name" required></td>
+</tr>
+
+<tr>
+<td>Email</td>
+<td><input type="email" id="email" required></td>
+</tr>
+
+<tr>
+<td>Phone</td>
+<td><input type="text" id="phone"></td>
+</tr>
+
+<tr>
+<td>Gender</td>
+<td>
+<input type="radio" name="gender" value="Male">Male
+<input type="radio" name="gender" value="Female">Female
+</td>
+</tr>
+
+<tr>
+<td>Course</td>
+<td>
+<select id="course">
+<option>BCA</option>
+<option>B.Sc</option>
+<option>B.Com</option>
+<option>B.Tech</option>
+<option>MCA</option>
+</select>
+</td>
+</tr>
+
+<tr>
+<td>Address</td>
+<td>
+<textarea id="address" rows="4" cols="30"></textarea>
+</td>
+</tr>
+
+<tr>
+<td colspan="2" align="center">
+<button type="submit">Submit</button>
+<button type="reset">Reset</button>
+</td>
+</tr>
+
+</table>
+
+</fieldset>
+
+<h3>Available Courses</h3>
+
+<ul>
+<li>BCA</li>
+<li>B.Sc</li>
+<li>B.Com</li>
+<li>B.Tech</li>
+<li>MCA</li>
+</ul>
+
+<p>
+Visit
+<a href="https://www.google.com" target="_blank">
+Google
+</a>
+</p>
+
+</form>
+
+</body>
+</html>
